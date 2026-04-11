@@ -5,8 +5,9 @@ from sqlalchemy.orm import Session
 from app.database.db import get_db
 from app.database.schema.todo_schema import TodoSchema
 from sqlalchemy import select
+from app.dependencies import authenicate_user
 
-router = APIRouter(prefix="/todo")
+router = APIRouter(prefix="/todo", dependencies=[Depends(authenicate_user)])
 
 
 @router.get("")
