@@ -1,17 +1,17 @@
-from fastapi import FastAPI, Depends
-from typing import Annotated
-from app.routing import todo
+from fastapi import FastAPI
+from app.routing import todo, auth
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from dotenv import load_dotenv
-import os
 from app.config.app_config import getAppConfig
 
 app = FastAPI()
 load_dotenv()
 
 # Include all routes here
-app.include_router(todo.router)
+app.include_router(todo.router ,prefix="/api/v1")
+app.include_router(auth.router ,prefix="/api/v1")
+
 
 
 @app.exception_handler(RequestValidationError)
